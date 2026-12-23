@@ -1,0 +1,100 @@
+/* Task Lamp project page */
+:root {
+  --project-font: "Barlow", sans-serif;
+  --lamp-dark: #1a1a1c;
+  --lamp-black: #161618;
+  --title-leading: 1.194;
+  --button-background: var(--color-brand-dark);
+  --button-color: var(--color-white);
+}
+
+body { background: var(--lamp-dark); color: #fff; font-size: var(--heading-h5); }
+.home-button { font-weight: 300; }
+.home-button:hover { background: var(--color-white); color: var(--color-black); }
+
+.slide__side { gap: var(--space-xl); }
+.slide--text-heavy { --columns: minmax(0, 534fr) minmax(0, 746fr); }
+.slide--narrow-text { --columns: minmax(0, 493fr) minmax(0, 787fr); }
+.text-title { font-size: min(4.5rem, 5.6vw); }
+.white { background: #fff; }
+
+/* Full-screen pictures with text on top */
+.scene { position: relative; display: flex; flex-direction: column; gap: var(--space-lg); min-height: 100vh; min-height: 100svh; padding: var(--space-3xl); overflow: hidden; }
+.scene > * { position: relative; }
+.scene__image { position: absolute; inset: 0; }
+.scene__image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene__image::after { content: ""; position: absolute; inset: 0; background: var(--fade, none); }
+
+.scene--hero { background: var(--lamp-black); --fade: linear-gradient(90deg, #161618 39.6%, rgb(22 22 24 / 0) 50.8%); }
+.scene--hero .scene__image img { top: -2.67%; left: 39.49%; width: 60.51%; height: 132.71%; object-position: 0 0; }
+
+.scene--final { gap: var(--space-xl); --fade: linear-gradient(270deg, rgb(18 18 18 / 0) 61.4%, #121212 69.1%, #1a1a1c 97.6%); }
+.scene--final .scene__image img { top: -6.72%; left: 29.63%; width: 70.37%; height: 106.68%; object-position: 0 0; }
+.scene--final .scene__text { max-width: 396px; }
+.scene--final .scene__inset { width: 36.6vw; max-width: 600px; height: auto; aspect-ratio: 469 / 384; margin-top: var(--space-lg); border: 2px solid #fff; object-fit: cover; }
+
+.scene--prototype { justify-content: space-between; background: #000; }
+.scene--prototype .text-title { max-width: 584px; }
+.scene--prototype p { max-width: min(356px, 27.8vw); } /* stays clear of the light panel */
+
+/* Early sketching */
+.sketches { display: grid; flex: 1; grid-template-rows: 465fr 165fr; gap: 42px; min-height: 30rem; }
+.sketches__pair { display: grid; grid-template-columns: 1fr 1fr; }
+.sketches__pair .frame:first-child img { left: -2.92%; }
+.steps-list { display: flex; flex-direction: column; gap: var(--space-xl); }
+.steps-list li { display: flex; align-items: center; gap: 22px; }
+.steps-list img { flex: none; width: 75px; height: 62px; object-fit: contain; }
+
+/* Photo grids */
+.models { display: grid; flex: 1; grid-template: minmax(8rem, 165fr) minmax(16rem, 475fr) / 1fr 1fr; gap: var(--space-xl); }
+.models .frame:last-child { grid-column: span 2; }
+.forms { display: grid; flex: 1; grid-template: minmax(14rem, 1fr) minmax(14rem, 1fr) / 1fr 1fr; gap: var(--space-xl); }
+.form-cad { flex: 1; min-height: 14rem; }
+
+/* CAD versions beside a pile of sketches running off the corner */
+.refinement { position: relative; display: grid; grid-template: repeat(3, minmax(8rem, 1fr)) / 37.2%; gap: var(--space-xl); padding-block: var(--space-3xl); overflow: hidden; }
+.refinement .frame { z-index: 1; }
+.refinement__sketches { position: absolute; top: 18.69%; left: 36.2%; width: 63.8%; height: 89.66%; object-fit: cover; object-position: 0 0; }
+
+.wiring { display: grid; flex: 1; grid-template: minmax(14rem, 370fr) minmax(12rem, 270fr) / 1fr 1fr; gap: var(--space-xl); }
+.wiring .frame:first-child { grid-column: span 2; }
+
+.criteria { font-size: var(--heading-h4); font-weight: 300; }
+
+.lineup img { width: 100%; height: 100vh; height: 100svh; object-fit: cover; }
+
+@media (max-width: 1100px) {
+  .scene--prototype p { align-self: flex-end; max-width: 22vw; } /* no room left of the light, so use the right */
+  .scene--prototype .scene__image img { left: -8%; }
+  .criteria { font-size: var(--heading-h5); }
+  .criteria li { gap: var(--space-md); }
+  .criteria img { width: 64px; height: 50px; }
+}
+
+@media (max-width: 820px) {
+  .text-title { font-size: clamp(2.5rem, 12vw, var(--display-lg)); }
+
+  .scene { min-height: 0; padding: var(--space-2xl) var(--space-lg); }
+  .scene__image { position: relative; order: -1; height: 60vh; height: 60svh; margin: calc(-1 * var(--space-2xl)) calc(-1 * var(--space-lg)) var(--space-lg); overflow: hidden; }
+  .scene__image::after { content: none; }
+  .scene--hero .scene__image img { top: 0; left: 0; width: 100%; height: 100%; object-position: 40% 0; }
+  .scene--final .scene__image img { top: 0; left: 0; width: 100%; height: 100%; object-position: 60% 50%; }
+  .scene--final .scene__text { max-width: none; }
+  .scene--final .scene__inset { width: 100%; margin-top: 0; }
+  .scene--prototype .scene__image img { left: 0; }
+  .scene--prototype p { align-self: auto; max-width: none; }
+  .home-button { margin-top: var(--space-lg); }
+
+  .sketches { grid-template-rows: none; gap: var(--space-lg); min-height: 0; }
+  .sketches__pair .frame { --ratio: 256 / 165; }
+  .models { grid-template: none / 1fr 1fr; gap: var(--space-sm); }
+  .forms { grid-template: none / 1fr 1fr; gap: var(--space-sm); }
+  .forms .frame { --ratio: 293 / 320; }
+  .form-cad { flex: none; min-height: 0; --ratio: 16 / 9; }
+  .refinement { grid-template: none / repeat(3, 1fr); gap: var(--space-sm); padding: 0 var(--space-lg); }
+  .refinement .frame { --ratio: 293 / 203; }
+  .refinement__sketches { position: static; grid-column: span 3; width: calc(100% + var(--space-lg)); height: auto; }
+  .wiring { grid-template: none / minmax(0, 1fr); }
+  .wiring .frame:first-child { grid-column: auto; }
+  .lineup img { height: auto; }
+}

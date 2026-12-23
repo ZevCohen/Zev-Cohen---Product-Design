@@ -1,0 +1,167 @@
+body { background: var(--color-black); }
+
+/* Panels: one full-screen section each, text on the left and image on the right */
+.panel {
+  --panel-bg: var(--color-brand);
+  --panel-fg: var(--color-white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.panel__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  min-width: 0;
+  padding: var(--space-3xl);
+  background: var(--panel-bg);
+  color: var(--panel-fg);
+}
+
+.panel__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 40rem;
+}
+
+.panel__content > *,
+.panel__links > * { overflow-wrap: break-word; }
+
+.panel__content > :is(h1, h2, p) {
+  font-family: var(--panel-font, var(--font-base));
+  font-weight: var(--panel-weight, 500);
+  line-height: var(--panel-leading, var(--leading-base));
+}
+
+.panel__content > :is(h1, h2) {
+  font-family: var(--panel-title-font, var(--panel-font, var(--font-base)));
+  font-weight: var(--panel-title-weight, 700);
+}
+
+.panel__count { align-self: flex-end; }
+
+.panel__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-xs);
+}
+
+.panel__links a,
+.panel__content h2 a { text-decoration: none; }
+.panel__links a:hover,
+.panel__content h2 a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.panel__content h2 a:hover { text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+
+/* The whole project picture is a link */
+.panel__media a { position: absolute; inset: 0; }
+.panel__media a:focus-visible { outline-offset: -6px; }
+
+.panel__media { position: relative; min-width: 0; overflow: hidden; }
+
+.panel__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Project looks */
+.panel--index {
+  --panel-bg: #ffcd64 url("../assets/images/index-bg.jpg") center / 100% 100%;
+  --panel-fg: var(--color-black);
+  --panel-font: "Poppins", sans-serif;
+  --panel-weight: 400;
+  --panel-leading: normal;
+}
+.panel--index .panel__media img { object-position: 14% 50%; }
+
+.panel--le-plat {
+  --panel-bg: #ff5344;
+  --panel-fg: #fff;
+  --panel-font: "Overpass Mono", monospace;
+  --panel-leading: normal;
+}
+.panel__logo { width: 273px; max-width: 100%; height: auto; }
+
+.panel--aroma {
+  --panel-bg: #ffcd64;
+  --panel-fg: var(--color-black);
+  --panel-font: "Gabarito", sans-serif;
+  --panel-title-font: "Calistoga", serif;
+  --panel-title-weight: 400;
+  --panel-leading: normal;
+}
+
+.panel--task-lamp {
+  --panel-bg: #1a1a1c;
+  --panel-font: "Barlow", sans-serif;
+  --panel-leading: normal;
+}
+.panel--task-lamp h2 { margin-bottom: var(--space-xs); }
+
+/* Up and down buttons: stay in place while the page scrolls */
+.pager[hidden] { display: none; }
+
+.pager__button {
+  position: fixed;
+  right: var(--space-3xl);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgb(27 27 30 / 0.3);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.pager__button:hover { background: rgb(27 27 30 / 0.6); }
+.pager__button[hidden] { display: none; }
+.pager__button--up { top: var(--space-3xl); }
+.pager__button--down { bottom: var(--space-3xl); }
+.pager__button--down img { transform: rotate(180deg); }
+
+/* Narrower windows: tighter padding */
+@media (max-width: 1100px) {
+  .panel__text { padding: var(--space-2xl); }
+  .pager__button { right: var(--space-2xl); }
+}
+
+/* Phones and small tablets: image above text */
+@media (max-width: 820px) {
+  .panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 42vh 1fr;
+    grid-template-rows: 42svh 1fr;
+  }
+  .panel__media { order: -1; }
+  .panel__text { padding: var(--space-xl) var(--space-lg) var(--space-lg); }
+  .panel__content { gap: var(--space-md); }
+  .panel__content .type-heading { font-size: clamp(2rem, 9.6vw, var(--display-lg)); }
+  .panel__content .type-h4 { font-size: var(--heading-h5); }
+  .panel__content .type-h5 { font-size: var(--text-body-lg); }
+  .panel__content .panel__links { gap: 0; margin-top: 0; font-size: var(--text-body-lg); }
+  .panel__links a { display: inline-block; padding-block: var(--space-2xs); }
+  #additional-work .panel__text { gap: var(--space-xs); }
+  #additional-work .panel__content { gap: var(--space-sm); }
+  #additional-work .panel__media img { object-position: 50% 15%; } /* keep the face in the wide crop */
+  .panel__logo { width: 200px; }
+  .panel--index { --panel-bg: #ffcd64 url("../assets/images/index-bg.jpg") center / cover; }
+
+  /* Visitors swipe here, so there are no up and down buttons */
+  .pager { display: none; }
+}
+
+/* Phones: small contact links, so the last section keeps the same image and text split as the others */
+@media (max-width: 520px) {
+  .panel__content .panel__links { font-size: var(--text-body-sm); }
+}

@@ -1,0 +1,24 @@
+/* Web fonts, all from Google Fonts and served from this site. */
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; font-display: swap; src: url("../assets/fonts/be-vietnam-pro-400.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 500; font-display: swap; src: url("../assets/fonts/be-vietnam-pro-500.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 600; font-display: swap; src: url("../assets/fonts/be-vietnam-pro-600.woff2") format("woff2"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; font-display: swap; src: url("../assets/fonts/be-vietnam-pro-700.woff2") format("woff2"); }
+
+/* Index */
+@font-face { font-family: "Poppins"; font-weight: 300; font-display: swap; src: url("../assets/fonts/poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("../assets/fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("../assets/fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../assets/fonts/poppins-700.woff2") format("woff2"); }
+
+/* Le Plat (one variable file covers every weight) */
+@font-face { font-family: "Overpass Mono"; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/overpass-mono-variable.woff2") format("woff2"); }
+
+/* Aroma (Gabarito is one variable file) */
+@font-face { font-family: "Calistoga"; font-weight: 400; font-display: swap; src: url("../assets/fonts/calistoga-400.woff2") format("woff2"); }
+@font-face { font-family: "Gabarito"; font-weight: 400 900; font-display: swap; src: url("../assets/fonts/gabarito-variable.woff2") format("woff2"); }
+
+/* Task Lamp (stands in for Bahnschrift) */
+@font-face { font-family: "Barlow"; font-weight: 300; font-display: swap; src: url("../assets/fonts/barlow-300.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../assets/fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../assets/fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../assets/fonts/barlow-700.woff2") format("woff2"); }

@@ -1,0 +1,76 @@
+/* Le Plat project page */
+:root {
+  --project-font: "Overpass Mono", monospace;
+  --project-weight: 500;
+  --title-leading: normal;
+  --h5-weight: 500;
+  --button-color: #000;
+}
+
+.red { background: #ff5344; color: #fff; }
+.home-button { font-weight: 300; }
+.hero-logo { width: 273px; height: auto; }
+
+.quote { display: flex; flex-direction: column; gap: var(--space-lg); margin: 0; }
+.quote blockquote { margin: 0; }
+
+/* Bulleted labels */
+.bullets li, .bullet { position: relative; padding-left: 1.5em; }
+.bullets li::before, .bullet::before { content: "•"; position: absolute; left: 0.5em; }
+
+/* One tall photo beside two stacked ones */
+.restaurant { display: grid; flex: 1; grid-template: minmax(8rem, 1fr) minmax(8rem, 1fr) / 1fr 1fr; gap: var(--space-lg); }
+.restaurant .frame:first-child { grid-row: span 2; }
+
+/* Dinnerware photos with labels alongside */
+.dinnerware { display: flex; flex-direction: column; gap: var(--space-md); }
+.dinnerware__row { display: grid; grid-template-columns: 269fr 219fr; gap: var(--space-lg); }
+.dinnerware__photos { display: grid; grid-template-rows: 86px 86px; gap: var(--space-md); }
+.dinnerware__photos .tall { grid-row: 1 / span 2; }
+.dinnerware--competitors .dinnerware__photos { grid-template-columns: 1fr 1fr; }
+.dinnerware--competitors .tall { grid-column: 2; }
+.dinnerware--current .dinnerware__photos { grid-template-columns: 188fr 65fr; }
+.dinnerware--current .tall { grid-column: 1; }
+.bullets { display: flex; flex-direction: column; justify-content: space-between; }
+
+/* Ideation boards */
+.boards { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); min-height: 30rem; }
+.boards__side { display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / 219fr 321fr; gap: var(--space-lg); }
+.boards__side .frame:last-child { grid-column: span 2; }
+
+/* Final set, overlapping both halves */
+.final { position: relative; }
+.final .red { position: static; } /* so the set is placed against the whole slide */
+.final__title { font-size: min(6rem, 7.5vw); font-weight: 700; line-height: normal; }
+.final__set {
+  position: absolute;
+  z-index: 1;
+  top: 23.25%;
+  left: -6.56%;
+  width: 78.2%;
+  height: 70.4%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.final__photos { display: grid; flex: 1; grid-template-rows: minmax(12rem, 1fr) minmax(12rem, 1fr); gap: var(--space-xl); }
+
+@media (max-width: 1100px) {
+  .dinnerware__row { grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+}
+
+@media (max-width: 820px) {
+  .restaurant { flex: none; grid-template: 32vw 32vw / 1fr 1fr; gap: var(--space-sm); }
+  .restaurant .frame, .dinnerware .frame { aspect-ratio: auto; }
+  /* Labels go under the photos, each at full width */
+  .dinnerware__row { grid-template-columns: minmax(0, 1fr); }
+  .dinnerware__photos { grid-template-rows: 30vw 30vw; gap: var(--space-sm); }
+  .bullets { gap: var(--space-xs); }
+  .boards, .boards__side { grid-template: none; min-height: 0; }
+  .boards__side .frame:last-child { grid-column: auto; }
+  .boards .frame { --ratio: 16 / 9; }
+  .final__title { font-size: clamp(3rem, 16vw, 6rem); }
+  .final__set { position: static; width: 118%; max-width: none; height: auto; margin-left: -9%; }
+  .final .red { overflow: hidden; }
+  .final__photos { grid-template-rows: none; gap: var(--space-lg); }
+  .final__photos .frame { --ratio: 8 / 5; }
+}

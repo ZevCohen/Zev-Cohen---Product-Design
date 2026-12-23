@@ -1,0 +1,38 @@
+/*
+ * Text styles from Figma, one class per style.
+ * Figma uses Be Vietnam; the site uses its successor, Be Vietnam Pro.
+ * Line height is Auto in Figma. --leading-base reproduces how Be Vietnam renders there.
+ */
+:root {
+  --font-base: "Be Vietnam Pro", system-ui, sans-serif;
+  --leading-base: 1.46;
+}
+
+.type-heading,
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4,
+.type-h5,
+.type-h6,
+.type-body-lg,
+.type-body,
+.type-body-sm,
+.type-caption {
+  font-family: var(--font-base);
+  font-weight: 400;
+  line-height: var(--leading-base);
+  letter-spacing: 0;
+}
+
+.type-heading { font-size: var(--display-lg); font-weight: 700; } /* HEADING */
+.type-h1 { font-size: var(--heading-h1); font-weight: 600; } /* H1 */
+.type-h2 { font-size: var(--heading-h2); font-weight: 600; } /* H2 */
+.type-h3 { font-size: var(--heading-h3); font-weight: 500; } /* H3 */
+.type-h4 { font-size: var(--heading-h4); font-weight: 500; } /* H4 */
+.type-h5 { font-size: var(--heading-h5); font-weight: 500; } /* H5 */
+.type-h6 { font-size: var(--heading-h6); font-weight: 500; } /* H6 */
+.type-body-lg { font-size: var(--text-body-lg); } /* P3 - LARGE */
+.type-body { font-size: var(--text-body); } /* P2 - STANDARD */
+.type-body-sm { font-size: var(--text-body-sm); } /* P1 - SMALL */
+.type-caption { font-size: var(--text-caption); } /* CAPTION */

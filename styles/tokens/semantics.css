@@ -1,0 +1,68 @@
+/*
+ * Semantics: what each value is for. Every token points to a primitive,
+ * matching the aliases in Figma except where noted.
+ */
+:root {
+  /* Figma: COLOR SEMANTICS */
+  --color-white: var(--white);
+  --color-black: var(--black);
+  --color-brand: var(--blue-600);
+  --color-brand-dark: var(--blue-950);
+  --color-brand-light: var(--blue-400);
+  --color-secondary: var(--brown);
+
+  /* Figma: NUMBER SEMANTICS / text */
+  --text-caption: var(--font-size-12); /* Captions, helper text, labels */
+  --text-body-sm: var(--font-size-14); /* Secondary body, table cells */
+  --text-body: var(--font-size-16); /* Default body text */
+  --text-body-lg: var(--font-size-18); /* Lead paragraphs */
+
+  /* Figma: NUMBER SEMANTICS / heading
+     H1-H3 follow the Figma text styles (60/48/36), not the Figma variables (48/36/30). */
+  --heading-h6: var(--font-size-18); /* Smallest heading */
+  --heading-h5: var(--font-size-20);
+  --heading-h4: var(--font-size-24);
+  --heading-h3: var(--font-size-36);
+  --heading-h2: var(--font-size-48);
+  --heading-h1: var(--font-size-60);
+
+  /* Figma: NUMBER SEMANTICS / display */
+  --display-lg: var(--font-size-60); /* Hero / marketing */
+
+  /* Figma: NUMBER SEMANTICS / space */
+  --space-none: var(--number-0);
+  --space-3xs: var(--number-2);
+  --space-2xs: var(--number-4);
+  --space-xs: var(--number-8);
+  --space-sm: var(--number-12);
+  --space-md: var(--number-16);
+  --space-lg: var(--number-24);
+  --space-xl: var(--number-32);
+  --space-2xl: var(--number-48);
+  --space-3xl: var(--number-64);
+  --space-4xl: var(--number-96);
+
+  /* Figma: NUMBER SEMANTICS / padding */
+  --padding-button-x: var(--number-16);
+  --padding-button-y: var(--number-8);
+  --padding-input-x: var(--number-12);
+  --padding-input-y: var(--number-8);
+  --padding-card: var(--number-24);
+  --padding-modal: var(--number-24);
+  --padding-chip-x: var(--number-12); /* Tags and chips */
+  --padding-chip-y: var(--number-4);
+
+  /* Figma: NUMBER SEMANTICS / gap */
+  --gap-icon-text: var(--number-8); /* Icon next to label */
+  --gap-inline: var(--number-8); /* Items in a row (button groups) */
+  --gap-stack-sm: var(--number-8); /* Tight vertical stacks */
+  --gap-stack-md: var(--number-16); /* Form fields, list items */
+  --gap-stack-lg: var(--number-32); /* Sections within a page */
+  --gap-section: var(--number-64); /* Between major page sections */
+
+  /* Figma: NUMBER SEMANTICS / radius */
+  --radius-sm: var(--number-4);
+  --radius-md: var(--number-8);
+  --radius-lg: var(--number-16);
+  --radius-full: var(--number-999); /* Pill / circle */
+}

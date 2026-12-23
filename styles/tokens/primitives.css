@@ -1,0 +1,47 @@
+/*
+ * Primitives: raw values from Figma. Don't use these directly in components;
+ * use the semantic tokens in semantics.css instead.
+ */
+:root {
+  /* Figma: COLOR PRIMITIVES */
+  --white: #f9fbf2;
+  --black: #1b1b1e;
+  --blue-50: #f0f7fe;
+  --blue-200: #c3dffa;
+  --blue-400: #6aaff0;
+  --blue-600: #2d70dd;
+  --blue-800: #284ea5;
+  --blue-950: #1b2b50;
+  --brown: #ffeec1;
+
+  /* Figma: NUMBER PRIMITIVES / number */
+  --number-0: 0px;
+  --number-2: 2px;
+  --number-4: 4px;
+  --number-6: 6px;
+  --number-8: 8px;
+  --number-12: 12px;
+  --number-16: 16px;
+  --number-20: 20px;
+  --number-24: 24px;
+  --number-32: 32px;
+  --number-40: 40px;
+  --number-48: 48px;
+  --number-64: 64px;
+  --number-80: 80px;
+  --number-96: 96px;
+  --number-999: 999px;
+
+  /* Figma: NUMBER PRIMITIVES / font-size
+     Named by px value, set in rem so text follows the browser's font-size setting. */
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-30: 1.875rem;
+  --font-size-36: 2.25rem;
+  --font-size-48: 3rem;
+  --font-size-60: 3.75rem;
+}

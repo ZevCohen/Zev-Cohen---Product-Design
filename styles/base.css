@@ -1,0 +1,21 @@
+/* Shared by every page */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body,
+h1,
+h2,
+h3,
+p,
+ul { margin: 0; padding: 0; }
+
+ul { list-style: none; }
+img { display: block; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-black);
+}

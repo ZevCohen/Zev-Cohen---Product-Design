@@ -1,0 +1,77 @@
+/* Aroma project page */
+:root {
+  --project-font: "Gabarito", sans-serif;
+  --aroma-yellow: #ffcd64;
+  --button-background: #ffeec1;
+  --button-color: #000;
+}
+
+.yellow { background: var(--aroma-yellow); }
+.display-font { font-family: "Calistoga", serif; font-weight: 400; }
+
+/* Rounded name labels. The tight line height keeps the letters centered. */
+.pill {
+  align-self: flex-start;
+  padding: 0.5em;
+  border-radius: 214px;
+  background: var(--aroma-yellow);
+  color: #fff;
+  font-size: min(6rem, 7.5vw);
+  line-height: 0.15;
+  white-space: nowrap;
+}
+.pill--light { background: #fff; color: var(--aroma-yellow); }
+.pill--small { padding: 0.5333em; font-size: 3.75rem; line-height: 0.24; }
+.pill--wide { align-self: stretch; padding: 0.6667em 0.25em; font-size: min(2.25rem, 2.85vw); line-height: 0.4; text-align: center; }
+
+.text-subtitle { font-size: 1.875rem; font-weight: 500; }
+
+/* Hero picture is scaled up and hangs past the bottom of its panel */
+.cover-machine img { height: 133.24%; object-position: 52.2% 0; }
+
+/* Process diagram */
+.steps { display: flex; flex: 1; align-items: center; }
+.steps img { flex: none; width: 103.64%; height: auto; margin-left: -3.64%; }
+
+/* Quotes start level with the text on the left */
+.research-quotes { padding-top: 135px; }
+
+.opportunities { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-md); padding: var(--space-md); border: 2px solid #fff; border-radius: var(--radius-lg); }
+.opportunities h3 { color: #fff; }
+.opportunities ul { display: contents; }
+.opportunities li { display: flex; align-items: center; gap: var(--space-3xl); }
+
+/* Icon files have spare space around them, cropped the same way as in Figma */
+.crop-icon { flex: none; width: 48px; height: var(--icon-height, 48px); overflow: hidden; }
+.crop-icon img { width: var(--icon-size); max-width: none; height: auto; margin-left: var(--icon-left, 0); }
+
+.insights { display: flex; flex-direction: column; gap: var(--space-xl); }
+.insights li { display: flex; align-items: center; gap: var(--space-md); min-height: 80px; padding-right: var(--space-xs); border: 2px solid #fff; border-radius: 80px; font-size: var(--text-body-lg); line-height: 1.2; }
+.insights__icon { display: grid; flex: none; place-items: center; width: 80px; height: 80px; margin-block: -2px; border: 2px solid #fff; border-radius: 50%; }
+.insights__icon img { width: 55px; height: auto; }
+
+/* Headings beside the pill keep its height, so both sides line up */
+.level-heading { padding-block: 24px; font-size: min(2.25rem, 3.6vw); line-height: 0.4; }
+
+/* Ideation board, cropped the same way as in Figma */
+.ideation { position: relative; aspect-ratio: 1152 / 599; overflow: hidden; }
+.ideation img { position: absolute; top: -13.06%; left: -2.29%; width: 104.51%; max-width: none; height: 113.06%; }
+
+.cover-kitchen { padding: var(--space-3xl); }
+.cover-kitchen img { top: -50.44%; height: 164.1%; object-position: 45.6% 0; }
+.cover-kitchen .pill { position: relative; z-index: 1; display: inline-block; }
+
+@media (max-width: 1100px) {
+  .research-quotes { padding-top: var(--space-2xl); }
+  .opportunities li { gap: var(--space-xl); }
+}
+
+@media (max-width: 820px) {
+  .pill { font-size: clamp(3.5rem, 18vw, 6rem); }
+  .pill--small { font-size: 2.75rem; }
+  .pill--wide, .level-heading { font-size: clamp(1.25rem, 6vw, 2.25rem); }
+  .steps { flex: none; }
+  .research-quotes { padding-top: var(--space-2xl); }
+  .insights { gap: var(--space-md); }
+  .cover-kitchen { padding: var(--space-lg); }
+}
