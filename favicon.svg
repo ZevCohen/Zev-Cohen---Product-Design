@@ -1,8 +1,6 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Favicon" clip-path="url(#clip0_88_256)">
-<rect id="Rectangle 1" x="2" y="2" width="28" height="28" fill="#F9FBF2" stroke-width="4" stroke="#2D70DD"/>
-<path id="Vector 2" d="M0 0L32 32" stroke-width="5" stroke="#F9FBF2"/>
-<path id="Vector 1" d="M0 32L32 0" stroke-width="5" stroke="#2D70DD"/>
+<path id="Union" d="M33.7676 1.76758L32 3.53516V28.4648L28 24.4648V7.53516L7.53516 28H24.4648L28.4648 32H3.53516L1.76758 33.7676L-1.76758 30.2324L0 28.4648V3.53516L4 7.53516V24.4648L24.4648 4H7.53516L3.53516 0H28.4648L30.2324 -1.76758L33.7676 1.76758Z" fill="#2D70DD"/>
 </g>
 <defs>
 <clipPath id="clip0_88_256">
