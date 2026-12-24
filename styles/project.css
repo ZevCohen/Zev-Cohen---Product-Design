@@ -114,6 +114,58 @@ body {
   object-fit: contain;
 }
 
+/* Full-screen pictures side by side: swipe, scroll or use the arrows */
+.carousel { position: relative; }
+.carousel__title {
+  position: absolute;
+  top: var(--space-3xl);
+  left: var(--space-3xl);
+  z-index: 1;
+  pointer-events: none;
+}
+.carousel__view { position: relative; }
+.carousel__track {
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline-offset: -6px; }
+.carousel__track img {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.carousel__button {
+  position: absolute;
+  top: calc(50% - 24px);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgb(27 27 30 / 0.3);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.carousel__button:hover { background: rgb(27 27 30 / 0.6); }
+.carousel__button[hidden] { display: none; }
+.carousel__button--previous { left: var(--space-3xl); }
+.carousel__button--next { right: var(--space-3xl); }
+.carousel__button--previous img { transform: rotate(-90deg); }
+.carousel__button--next img { transform: rotate(90deg); }
+
 .full-width { display: block; width: 100%; height: auto; }
 
 /* Looping video with a pause button */
@@ -142,6 +194,9 @@ body {
   .slide__side { padding: var(--space-2xl); }
   .text-title { font-size: var(--display-lg); }
   .text-display { font-size: var(--heading-h2); }
+  .carousel__title { top: var(--space-2xl); left: var(--space-2xl); }
+  .carousel__button--previous { left: var(--space-2xl); }
+  .carousel__button--next { right: var(--space-2xl); }
 }
 
 /* Phones and small tablets: one column, pictures at their natural shape */
@@ -177,6 +232,13 @@ body {
   .showcase__text { padding-inline: var(--space-lg); max-width: none; }
   .showcase__logo { width: 140px; }
   .showcase__image { position: static; width: 100%; height: auto; margin-top: var(--space-lg); }
+
+  /* Title above the pictures, where it stays readable */
+  .carousel__title { position: static; padding: var(--space-2xl) var(--space-lg) var(--space-lg); }
+  .carousel__track { height: auto; aspect-ratio: var(--ratio, 4 / 3); }
+  .carousel__track img { object-position: var(--focus-mobile, var(--focus, 50% 50%)); }
+  .carousel__button--previous { left: var(--space-sm); }
+  .carousel__button--next { right: var(--space-sm); }
 }
 
 @media (max-width: 520px) {

@@ -33,10 +33,21 @@
 .dinnerware--current .tall { grid-column: 1; }
 .bullets { display: flex; flex-direction: column; justify-content: space-between; }
 
-/* Ideation boards */
-.boards { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); min-height: 30rem; }
-.boards__side { display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / 219fr 321fr; gap: var(--space-lg); }
-.boards__side .frame:last-child { grid-column: span 2; }
+/* Ideation boards: title and five boards, with three more down the right side */
+.ideation { display: grid; flex: 1; grid-template-columns: minmax(0, 774fr) minmax(0, 346fr); gap: var(--space-xl); min-height: 34rem; }
+.ideation__main { display: grid; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); }
+.ideation__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); }
+.ideation__row--materials { grid-template-columns: minmax(0, 440fr) minmax(0, 310fr); }
+.ideation__stack, .refinement__stack { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); }
+.ideation__side { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+
+/* Refinement: drawings and box above, tray renders below.
+   The renders are never cropped: the slide grows past one screen when the window is short. */
+.refinement { display: grid; flex: 1; grid-template-rows: minmax(13rem, 1fr) auto; gap: var(--space-lg); }
+.refinement__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+/* Column widths that keep the large render and the two stacked ones all at 16:9 */
+.refinement__row--trays { grid-template-columns: minmax(0, 1fr) calc((100% - var(--space-lg) / 9) * 2 / 3); }
+.refinement__row--trays > .frame { aspect-ratio: 16 / 9; }
 
 /* Final set, overlapping both halves */
 .final { position: relative; }
@@ -65,12 +76,22 @@
   .dinnerware__row { grid-template-columns: minmax(0, 1fr); }
   .dinnerware__photos { grid-template-rows: 30vw 30vw; gap: var(--space-sm); }
   .bullets { gap: var(--space-xs); }
-  .boards, .boards__side { grid-template: none; min-height: 0; }
-  .boards__side .frame:last-child { grid-column: auto; }
-  .boards .frame { --ratio: 16 / 9; }
+  /* Boards and renders share one two-column grid */
+  .ideation, .refinement { grid-template: none / minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg) var(--space-md); min-height: 0; }
+  .ideation__main, .ideation__row, .ideation__stack, .ideation__side,
+  .refinement__row, .refinement__stack { display: contents; }
+  .ideation h2,
+  .refinement__row > .frame:last-child { grid-column: 1 / -1; }
+  .refinement .frame { --ratio: 16 / 9; }
+  .refinement .frame--whole { align-self: center; }
   .final__title { font-size: clamp(3rem, 16vw, 6rem); }
   .final__set { position: static; width: 118%; max-width: none; height: auto; margin-left: -9%; }
   .final .red { overflow: hidden; }
   .final__photos { grid-template-rows: none; gap: var(--space-lg); }
   .final__photos .frame { --ratio: 8 / 5; }
+}
+
+/* Phones: boards and drawings at full width, so their labels stay readable */
+@media (max-width: 520px) {
+  .ideation .frame, .refinement .frame--whole { grid-column: 1 / -1; }
 }

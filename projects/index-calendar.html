@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../styles/base.css">
   <link rel="stylesheet" href="../styles/project.css">
   <script defer src="../scripts/clip.js"></script>
+  <script defer src="../scripts/carousel.js"></script>
   <style>
     :root { --project-font: "Poppins", sans-serif; --project-weight: 300; }
     .wood { background: #ecd9b9 url("../assets/images/index/wood.jpg") center / cover; }
@@ -118,6 +119,44 @@
         <p class="text-regular">A calendar made for today</p>
       </div>
       <img class="showcase__image" src="../assets/images/index/final.jpg" width="2560" height="1440" loading="lazy" alt="The finished Index wall calendar beside the portable tablet version in an orange cover.">
+    </section>
+
+    <section class="carousel" aria-labelledby="features">
+      <h2 class="carousel__title text-display" id="features">Features</h2>
+      <div class="carousel__view">
+        <div class="carousel__track" tabindex="0" role="group" aria-label="Feature pictures">
+          <img src="../assets/images/index/features-1.jpg" width="1280" height="720" loading="lazy" style="--focus-mobile: 40% 50%" alt="A hand writing a new event, “Dinner party at Ben’s”, straight onto the calendar screen with the Index pen.">
+          <img src="../assets/images/index/features-2.jpg" width="1280" height="720" loading="lazy" style="--focus-mobile: 40% 50%" alt="A small second screen in the lower corner showing the time beside a cartoon cat, with the pen resting in a slot in the frame.">
+          <img src="../assets/images/index/features-3.jpg" width="1280" height="720" loading="lazy" style="--focus-mobile: 60% 50%" alt="Two wooden dials on the textured panel below the calendar screen.">
+        </div>
+        <button class="carousel__button carousel__button--previous" type="button" aria-label="Previous picture" hidden><img src="../assets/images/chevron-up.svg" width="40" height="40" alt=""></button>
+        <button class="carousel__button carousel__button--next" type="button" aria-label="Next picture" hidden><img src="../assets/images/chevron-up.svg" width="40" height="40" alt=""></button>
+      </div>
+    </section>
+
+    <section class="carousel" aria-labelledby="themes">
+      <h2 class="carousel__title text-display" id="themes">Themes</h2>
+      <div class="carousel__view">
+        <div class="carousel__track" tabindex="0" role="group" aria-label="Theme pictures">
+          <img src="../assets/images/index/themes-1.jpg" width="1280" height="720" loading="lazy" style="--focus-mobile: 100% 50%" alt="Index showing a month view over a mountain landscape, with the time written out as “It’s ten ten PM”.">
+          <img src="../assets/images/index/themes-2.jpg" width="1280" height="720" loading="lazy" style="--focus-mobile: 100% 50%" alt="Index showing a work week over a city skyline, with an analog clock.">
+          <img src="../assets/images/index/themes-3.jpg" width="1280" height="720" loading="lazy" style="--focus-mobile: 100% 50%" alt="Index showing a single day and the weather over ocean waves, with a flip-style clock reading 10:10.">
+        </div>
+        <button class="carousel__button carousel__button--previous" type="button" aria-label="Previous picture" hidden><img src="../assets/images/chevron-up.svg" width="40" height="40" alt=""></button>
+        <button class="carousel__button carousel__button--next" type="button" aria-label="Next picture" hidden><img src="../assets/images/chevron-up.svg" width="40" height="40" alt=""></button>
+      </div>
+    </section>
+
+    <section class="carousel" aria-labelledby="tablet" style="--ratio: 16 / 9">
+      <h2 class="carousel__title text-display" id="tablet">Tablet</h2>
+      <div class="carousel__view">
+        <div class="carousel__track" tabindex="0" role="group" aria-label="Tablet pictures">
+          <img src="../assets/images/index/tablet-1.jpg" width="1280" height="720" loading="lazy" alt="A hand writing a new work event on the portable Index tablet, propped up by its blue cover.">
+          <img src="../assets/images/index/tablet-2.jpg" width="1280" height="720" loading="lazy" alt="Two portable Index tablets side by side, one showing a work week and the other a single day with the weather.">
+        </div>
+        <button class="carousel__button carousel__button--previous" type="button" aria-label="Previous picture" hidden><img src="../assets/images/chevron-up.svg" width="40" height="40" alt=""></button>
+        <button class="carousel__button carousel__button--next" type="button" aria-label="Next picture" hidden><img src="../assets/images/chevron-up.svg" width="40" height="40" alt=""></button>
+      </div>
     </section>
 
     <section class="clip" aria-label="Exploded view">
